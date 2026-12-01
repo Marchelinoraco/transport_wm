@@ -9,7 +9,7 @@ import { useLang } from "@/lib/i18n/LanguageProvider";
 import { fill } from "@/lib/i18n/format";
 import { type Paket, adaHarga, paketTersedia } from "@/lib/paket";
 import { type PilihanArea, areaUntukPaket, hitungBooking, normalisasiJumlah } from "@/lib/hitungBooking";
-import { buatPayloadBooking, buatPesanWa } from "@/lib/booking";
+import { buatPayloadBooking, buatPesanWa, emailValid } from "@/lib/booking";
 import { NAMA_AREA, TARIF_LEPAS_KUNCI } from "@/lib/tarif-sewa";
 import AnimatedNumber from "./AnimatedNumber";
 
@@ -44,6 +44,7 @@ export default function BookingForm({ car, paket, onPaket }: { car: Car; paket: 
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [startDate, setStartDate] = useState("");
   const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
@@ -109,9 +110,11 @@ export default function BookingForm({ car, paket, onPaket }: { car: Car; paket: 
     setError("");
     if (!name.trim()) { setError(dict.booking.errName); return; }
     if (!phone.trim()) { setError(dict.booking.errPhone); return; }
+    // Email opsional, tapi format salah = API menolak seluruh booking (422) → blokir di sini.
+    if (!emailValid(email)) { setError(dict.booking.errEmail); return; }
     if (!startDate) { setError(dict.booking.errDate); setLangkah(1); return; }
 
-    const pemesan = { nama: name, telepon: phone, tanggalMulai: startDate, catatan: note };
+    const pemesan = { nama: name, telepon: phone, email, tanggalMulai: startDate, catatan: note };
     const pesan = buatPesanWa(input, hasil, pemesan);
 
     setSending(true);
@@ -285,6 +288,18 @@ export default function BookingForm({ car, paket, onPaket }: { car: Car; paket: 
             <label className="block">
               <span className={labelClass}>{dict.booking.phone}</span>
               <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={dict.booking.phonePlaceholder} inputMode="tel" className={inputClass} />
+            </label>
+            <label className="block">
+              <span className={labelClass}>{dict.booking.email}</span>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={dict.booking.emailPlaceholder}
+                inputMode="email"
+                autoComplete="email"
+                className={inputClass}
+              />
             </label>
             <label className="block">
               <span className={labelClass}>{dict.booking.note}</span>
