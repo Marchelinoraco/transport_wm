@@ -1,9 +1,9 @@
 import { afterEach, describe, it, expect } from "vitest";
-import { buatPayloadBooking, buatPesanWa, tanggalSelesai } from "./booking";
+import { buatPayloadBooking, buatPesanWa, emailValid, tanggalSelesai } from "./booking";
 import { hitungBooking, type InputBooking } from "./hitungBooking";
 import { mobil } from "./test/mobil";
 
-const pemesan = { nama: " Budi ", telepon: " 0812 ", tanggalMulai: "2026-10-30", catatan: "" };
+const pemesan = { nama: " Budi ", telepon: " 0812 ", email: "", tanggalMulai: "2026-10-30", catatan: "" };
 const xpander = mobil({ id: 14, name: "Mitsubishi Xpander", price_rent: 850_000, price_transfer: 350_000, price_self_drive: 500_000, engine_cc: 1499 });
 
 function siapkan(input: InputBooking) {
@@ -37,6 +37,7 @@ describe("buatPayloadBooking", () => {
       transportation_id: 14,
       customer_name: "Budi",
       customer_phone: "0812",
+      customer_email: null,
       booking_date: "2026-10-30",
       end_date: "2026-10-31",
       duration_days: 2,
@@ -60,6 +61,29 @@ describe("buatPayloadBooking", () => {
     const p = buatPayloadBooking(input, siapkan(input), pemesan);
     expect(p.area).toBeNull();
     expect(p.notes).toBe("Ambil & kembalikan di pool");
+  });
+
+  it("email opsional: dipangkas, kosong atau hanya spasi menjadi null", () => {
+    const input: InputBooking = { car: xpander, paket: "self_drive", jumlah: 1, area: 1 };
+    const hasil = siapkan(input);
+    expect(buatPayloadBooking(input, hasil, { ...pemesan, email: " sari@mail.com " }).customer_email).toBe("sari@mail.com");
+    expect(buatPayloadBooking(input, hasil, { ...pemesan, email: "   " }).customer_email).toBeNull();
+  });
+});
+
+describe("emailValid", () => {
+  it("kosong diterima (opsional), format benar diterima, format salah ditolak", () => {
+    for (const ok of ["", "   ", "sari@mail.com", " budi@mail.co.id "]) expect(emailValid(ok)).toBe(true);
+    for (const bad of ["sari@", "sari", "sari@mail", "sa ri@mail.com"]) expect(emailValid(bad)).toBe(false);
+  });
+
+  it("menolak salah ketik yang ditolak validator email API (422)", () => {
+    for (const bad of ["sari@gmail.com,", "sari@gmail.com.", "sari@gmail..com", "sa..ri@gmail.com", ".sari@gmail.com", "sari,ani@gmail.com"]) {
+      expect(emailValid(bad), bad).toBe(false);
+    }
+    for (const ok of ["o'neil@mail.ie", "kim_ji-woo@naver.com", "12345@qq.com", "a%b@sub.mail-host.co.kr"]) {
+      expect(emailValid(ok), ok).toBe(true);
+    }
   });
 });
 
