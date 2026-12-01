@@ -4,7 +4,20 @@ import { formatRupiah } from "./whatsapp";
 import { HARGA_BERLAKU_SEJAK, NAMA_AREA } from "./tarif-sewa";
 import { formatTanggal } from "./i18n/format";
 
-export type DataPemesan = { nama: string; telepon: string; tanggalMulai: string; catatan: string };
+export type DataPemesan = { nama: string; telepon: string; email: string; tanggalMulai: string; catatan: string };
+
+// Lebih ketat dari validator email API (Laravel `email`): salah ketik umum (koma/titik
+// di akhir, titik ganda) ditangkap di form, bukan berakhir 422.
+const EMAIL_RE = /^[\w%+'-]+(?:\.[\w%+'-]+)*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+/**
+ * Email opsional: kosong boleh, selain itu harus berformat email. API menolak
+ * SELURUH booking (422) bila email salah format, jadi form memblokir kirim.
+ */
+export function emailValid(email: string): boolean {
+  const v = email.trim();
+  return v === "" || EMAIL_RE.test(v);
+}
 
 /** Hari terakhir sewa. Dihitung di UTC supaya tidak bergeser di zona waktu pengunjung. */
 export function tanggalSelesai(mulai: string, hari: number): string {
@@ -38,6 +51,7 @@ export function buatPayloadBooking(input: InputBooking, hasil: HasilBooking, p: 
     transportation_id: input.car.id,
     customer_name: p.nama.trim(),
     customer_phone: p.telepon.trim(),
+    customer_email: p.email.trim() || null,
     booking_date: p.tanggalMulai,
     end_date: hari && hari > 1 ? tanggalSelesai(p.tanggalMulai, hari) : null,
     duration_days: hari,
