@@ -29,6 +29,10 @@ describe("kamus", () => {
   it("memuat bagian baru untuk paket, area, dan S&K", () => {
     expect(dictionaries.id.paket.priceChipSelfDrive).toContain("{price}");
     expect(dictionaries.id.paket.priceChipDriver).toContain("{price}");
+    for (const kunci of ["discountTier", "discountLine"] as const) {
+      expect(dictionaries.id.booking[kunci]).toContain("{hari}");
+      expect(dictionaries.id.booking[kunci]).toContain("{persen}");
+    }
     expect(dictionaries.id.paket.validSince).toContain("{date}");
     expect(dictionaries.id.area.areaFee).toContain("{n}");
     expect(dictionaries.id.terms.effectiveSince).toContain("{date}");

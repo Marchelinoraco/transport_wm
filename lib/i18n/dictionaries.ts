@@ -154,6 +154,8 @@ const id = {
     errDate: "Mohon pilih tanggal mulai.",
     package: "Pilih paket",
     rental: "Sewa",
+    discountTier: "{hari} hari hemat {persen}%",
+    discountLine: "Diskon sewa {hari} hari ({persen}%)",
     plusConfirmed: "+ biaya yang dikonfirmasi via WhatsApp",
     included: "Termasuk",
     excluded: "Tidak termasuk",
@@ -250,8 +252,8 @@ const id = {
         a: "Full day adalah sewa dengan sopir maksimal 12 jam per hari; lewat dari itu dikenakan over time per jam. Transfer adalah sekali jalan dengan sopir, misalnya antar ke atau jemput dari Bandara Sam Ratulangi. Lepas kunci berarti Anda menyetir sendiri, tersedia untuk unit tertentu, maksimal 12 jam per hari.",
       },
       {
-        q: "Apakah ada harga khusus untuk sewa mingguan atau bulanan?",
-        a: "Untuk sewa mingguan atau bulanan, hubungi kami via WhatsApp. Kami akan menyampaikan penawaran sesuai unit, durasi, dan tujuan Anda.",
+        q: "Apakah ada diskon untuk sewa beberapa hari?",
+        a: "Ada, untuk paket Full day dan Lepas kunci: {tingkat}. Potongan dihitung dari harga sewa dan langsung terlihat di form booking; Biaya Area dan antar-jemput tidak dipotong.",
       },
       {
         q: "Bagaimana sistem pembayaran?",
@@ -471,6 +473,8 @@ const en: Dictionary = {
     errDate: "Please pick a start date.",
     package: "Choose a package",
     rental: "Rental",
+    discountTier: "{hari} days: save {persen}%",
+    discountLine: "Rental discount, {hari} days ({persen}%)",
     plusConfirmed: "+ charges confirmed via WhatsApp",
     included: "Included",
     excluded: "Not included",
@@ -567,8 +571,8 @@ const en: Dictionary = {
         a: "Full day is a rental with a driver for up to 12 hours per day; beyond that, hourly overtime applies. Transfer is a one-way trip with a driver, such as a drop-off at or pick-up from Sam Ratulangi Airport. Self-drive means you drive yourself; it is available on selected vehicles, up to 12 hours per day.",
       },
       {
-        q: "Do you offer special rates for weekly or monthly rentals?",
-        a: "For weekly or monthly rentals, contact us on WhatsApp. We will send an offer based on the vehicle, duration, and destination.",
+        q: "Is there a discount for longer rentals?",
+        a: "Yes, for Full day and Self-drive packages: {tingkat}. The discount applies to the rental price and shows right in the booking form; area charges and delivery are not discounted.",
       },
       {
         q: "How does payment work?",
@@ -782,6 +786,8 @@ const zh: Dictionary = {
     errDate: "请选择开始日期。",
     package: "选择套餐",
     rental: "租金",
+    discountTier: "租 {hari} 天省 {persen}%",
+    discountLine: "租期 {hari} 天优惠（{persen}%）",
     plusConfirmed: "+ 通过 WhatsApp 确认的费用",
     included: "包含",
     excluded: "不包含",
@@ -878,8 +884,8 @@ const zh: Dictionary = {
         a: "全天为含司机租车，每天最长 12 小时，超出部分按小时收取超时费。单程接送为含司机的单程行程，例如送往或接自萨姆·拉图兰吉机场。自驾即由您自行驾驶，仅限部分车型，每天最长 12 小时。",
       },
       {
-        q: "周租或月租有特别价格吗？",
-        a: "周租或月租请通过 WhatsApp 联系我们，我们会根据车型、租期和目的地为您报价。",
+        q: "长租有折扣吗？",
+        a: "有，适用于全天和自驾套餐：{tingkat}。折扣按租金计算，并直接显示在预订表单中；区域费和送取车费不打折。",
       },
       {
         q: "如何付款？",
@@ -1095,6 +1101,8 @@ const ko: Dictionary = {
     errDate: "시작일을 선택해 주세요.",
     package: "패키지 선택",
     rental: "대여료",
+    discountTier: "{hari}일 렌트 {persen}% 할인",
+    discountLine: "{hari}일 렌트 할인 ({persen}%)",
     plusConfirmed: "+ WhatsApp으로 확인되는 요금",
     included: "포함",
     excluded: "불포함",
@@ -1191,8 +1199,8 @@ const ko: Dictionary = {
         a: "종일은 하루 최대 12시간 기사 포함 대여이며, 초과 시 시간당 초과 요금이 부과됩니다. 편도 픽업/샌딩은 삼 라툴랑이 공항 샌딩·픽업처럼 기사가 운전하는 편도 이동입니다. 자차 운전은 직접 운전하시는 방식으로 일부 차량에 한해 하루 최대 12시간 이용하실 수 있습니다.",
       },
       {
-        q: "주간·월간 렌트 특별 요금이 있나요?",
-        a: "주간 또는 월간 렌트는 WhatsApp으로 문의해 주세요. 차량, 기간, 목적지에 맞춰 견적을 보내 드립니다.",
+        q: "장기 렌트 할인이 있나요?",
+        a: "네, 종일 및 자차 운전 패키지에 적용됩니다: {tingkat}. 할인은 대여료 기준이며 예약 양식에 바로 표시됩니다. 지역 요금과 배차 요금은 할인되지 않습니다.",
       },
       {
         q: "결제는 어떻게 하나요?",

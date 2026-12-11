@@ -46,6 +46,17 @@ export const TARIF_LEPAS_KUNCI = {
   keterlambatanPerJam: 100_000,
 } as const;
 
+/**
+ * Diskon durasi (promo sejak 11 Des 2026, tanpa tanggal berakhir): potongan
+ * persen dari harga sewa (tarif × hari) mulai jumlah hari tertentu, untuk paket
+ * harian (Full day & Lepas kunci). Biaya Area, antar-jemput, over time, dan
+ * denda tidak dipotong; Transfer tidak didiskon. Urut naik menurut minHari.
+ */
+export const DISKON_DURASI: readonly { minHari: number; persen: number }[] = [
+  { minHari: 4, persen: 5 },
+  { minHari: 8, persen: 10 },
+];
+
 /** Versi daftar harga sekaligus versi Syarat & Ketentuan. */
 export const HARGA_BERLAKU_SEJAK = "2026-10-01";
 

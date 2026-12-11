@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { Tag, MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/whatsapp";
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { ringkasDiskon, tingkatDiskon } from "@/lib/diskon";
 
 export const metadata: Metadata = {
   title: "Promo & Penawaran Rental Mobil Manado",
   description:
-    "Penawaran rental mobil Manado: harga khusus sewa mingguan & bulanan, transfer Bandara Sam Ratulangi, dan paket wisata dari Welcome Manado Transport.",
+    `Promo rental mobil Manado: diskon sewa mulai ${tingkatDiskon()[0].dari} hari, transfer Bandara Sam Ratulangi, dan paket wisata dari Welcome Manado Transport.`,
 };
 
 const promos = [
   {
-    title: "Sewa Mingguan & Bulanan",
-    desc: "Butuh mobil untuk seminggu atau sebulan? Tanyakan harga khusus via WhatsApp sesuai unit, durasi, dan tujuan Anda.",
-    tag: "JANGKA PANJANG",
+    title: "Diskon Sewa Lebih Lama",
+    desc: `${ringkasDiskon(dictionaries.id.booking.discountTier, " · ")} dari harga sewa, untuk paket Full day dan Lepas kunci. Potongan langsung terhitung di form booking.`,
+    tag: "HEMAT",
   },
   {
     title: "Transfer Bandara Sam Ratulangi",

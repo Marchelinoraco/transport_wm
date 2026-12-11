@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { useLang } from "@/lib/i18n/LanguageProvider";
+import { isiFaq } from "@/lib/diskon";
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -11,7 +12,7 @@ export default function Faq() {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="space-y-3">
-        {dict.faq.items.map((f, i) => {
+        {isiFaq(dict.faq.items, dict.booking.discountTier).map((f, i) => {
           const isOpen = open === i;
           return (
             <div

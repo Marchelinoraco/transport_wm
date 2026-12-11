@@ -1,5 +1,6 @@
 import { getCars } from "@/lib/api";
 import { dictionaries } from "@/lib/i18n/dictionaries";
+import { isiFaq } from "@/lib/diskon";
 import HomeContent from "@/components/HomeContent";
 
 export const revalidate = 60;
@@ -11,7 +12,7 @@ export default async function Home() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: dictionaries.id.faq.items.map((f) => ({
+    mainEntity: isiFaq(dictionaries.id.faq.items, dictionaries.id.booking.discountTier).map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },

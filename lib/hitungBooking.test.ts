@@ -57,6 +57,39 @@ describe("hitungBooking — batas", () => {
   });
 });
 
+describe("hitungBooking — diskon durasi", () => {
+  it("Avanza Full day 8 hari Area 1: diskon tingkat tertinggi dari harga sewa", () => {
+    const h = hitungBooking({ car: avanza, paket: "full_day", jumlah: 8, area: 1 });
+    expect(h).toMatchObject({ sewa: 5_600_000, diskon: 560_000, total: 5_040_000 });
+    expect(h?.tingkat?.persen).toBe(10);
+  });
+  it("3 hari tanpa diskon: total tetap seperti sebelum promo", () => {
+    const h = hitungBooking({ car: avanza, paket: "full_day", jumlah: 3, area: 2 });
+    expect(h).toMatchObject({ diskon: 0, tingkat: null, total: 2_550_000 });
+  });
+  it("Biaya Area tidak didiskon: Avanza Full day 4 hari Area 2", () => {
+    const h = hitungBooking({ car: avanza, paket: "full_day", jumlah: 4, area: 2 });
+    expect(h).toMatchObject({ sewa: 2_800_000, diskon: 140_000, biayaTambahan: 600_000, total: 3_260_000 });
+  });
+  it("antar-jemput lepas kunci tidak didiskon: Xpander 4 hari Area 2", () => {
+    const h = hitungBooking({ car: xpander, paket: "self_drive", jumlah: 4, area: 2 });
+    expect(h).toMatchObject({ sewa: 2_000_000, diskon: 100_000, biayaTambahan: 300_000, total: 2_200_000 });
+  });
+  it("Area 4 (biaya dikonfirmasi) tetap mendapat diskon atas sewa", () => {
+    const h = hitungBooking({ car: fortuner, paket: "full_day", jumlah: 5, area: 4 });
+    expect(h).toMatchObject({ diskon: 625_000, total: 11_875_000, dikonfirmasi: true });
+  });
+  it("Transfer (per trip) tidak pernah didiskon", () => {
+    const h = hitungBooking({ car: avanza, paket: "transfer", jumlah: 8, area: 1 });
+    expect(h).toMatchObject({ diskon: 0, tingkat: null, total: 2_400_000 });
+  });
+  it("diskon dibulatkan ke rupiah terdekat", () => {
+    const h = hitungBooking({ car: mobil({ price_rent: 333_333 }), paket: "full_day", jumlah: 4, area: 1 });
+    expect(h?.diskon).toBe(66_667);
+    expect(h?.total).toBe(1_333_332 - 66_667);
+  });
+});
+
 describe("normalisasiJumlah", () => {
   it("kosong, 0, negatif, pecahan, dan angka raksasa dijepit ke 1..365", () => {
     expect(normalisasiJumlah(Number(""))).toBe(1);

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getCars } from "@/lib/api";
 import LandingTemplate from "@/components/LandingTemplate";
 import { TARIF_PELAYANAN } from "@/lib/tarif-sewa";
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { ringkasDiskon } from "@/lib/diskon";
 import { judulRental, deskripsiRental, paragrafHargaRental, kalimatLepasKunci } from "@/lib/rentalManado";
 
 export const revalidate = 60;
@@ -57,7 +59,7 @@ export default async function Page() {
         },
         {
           heading: "Pilihan paket: Full day, Transfer, Lepas kunci",
-          body: `Full day adalah sewa dengan sopir sampai 12 jam per hari, sudah termasuk BBM sampai ${TARIF_PELAYANAN.batasKmPerHari} km dan uang makan sopir. Transfer adalah sekali jalan dengan sopir, cocok untuk antar-jemput Bandara Sam Ratulangi. ${kalimatLepasKunci(cars)} Bedanya dijelaskan di halaman [rental mobil dengan sopir](/rental-mobil-dengan-sopir-manado) dan [sewa mobil lepas kunci](/sewa-mobil-lepas-kunci-manado). Untuk sewa mingguan atau bulanan, hubungi kami via WhatsApp untuk penawaran khusus.`,
+          body: `Full day adalah sewa dengan sopir sampai 12 jam per hari, sudah termasuk BBM sampai ${TARIF_PELAYANAN.batasKmPerHari} km dan uang makan sopir. Transfer adalah sekali jalan dengan sopir, cocok untuk antar-jemput Bandara Sam Ratulangi. ${kalimatLepasKunci(cars)} Bedanya dijelaskan di halaman [rental mobil dengan sopir](/rental-mobil-dengan-sopir-manado) dan [sewa mobil lepas kunci](/sewa-mobil-lepas-kunci-manado). Sewa lebih lama lebih hemat: ${ringkasDiskon(dictionaries.id.booking.discountTier, ", ")} dari harga sewa, langsung terpotong di form booking.`,
         },
         {
           heading: "Mobil untuk rombongan & tamu VIP",
