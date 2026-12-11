@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -23,7 +23,7 @@ import SectionHeader from "./SectionHeader";
 import Faq from "./Faq";
 import FleetMarquee from "./FleetMarquee";
 import { fill } from "@/lib/i18n/format";
-import { hargaMulai } from "@/lib/paket";
+import { barisChipHarga } from "@/lib/chipHarga";
 
 const HERO_INTERVAL = 6000;
 
@@ -45,7 +45,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
     return () => clearTimeout(t);
   }, [heroIdx, heroImages.length]);
 
-  const mulai = hargaMulai(cars);
+  const chipHarga = barisChipHarga(cars, dict.paket, formatRupiah);
 
   const featured = cars
     .filter((c) => c.badge === "POPULER" || c.badge === "BARU")
@@ -147,13 +147,26 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
             {dict.hero.subtitle}
           </p>
 
-          {mulai !== null && (
+          {/* Lepas kunci & dengan sopir: dua baris di HP, satu baris dipisah titik di layar lebar */}
+          {chipHarga.length > 0 && (
             <div className="mt-6 animate-fade-in-up" style={{ animationDelay: "300ms" }}>
               <Link
                 href="/katalog"
-                className="kilau kilau-loop relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-5 py-2 text-sm font-black text-red-600 shadow-lg shadow-red-900/20 transition hover:-translate-y-0.5"
+                className="kilau kilau-loop relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-white px-5 py-2 text-sm font-black text-red-600 shadow-lg shadow-red-900/20 transition hover:-translate-y-0.5 md:rounded-full"
               >
-                <Tag className="h-4 w-4" /> {fill(dict.paket.priceChip, { price: formatRupiah(mulai) })}
+                <Tag className="h-4 w-4 shrink-0" />
+                <span className="flex flex-col items-start text-left md:flex-row md:items-center md:gap-2">
+                  {chipHarga.map((baris, i) => (
+                    <Fragment key={baris}>
+                      {i > 0 && (
+                        <span aria-hidden="true" className="hidden text-red-300 md:inline">
+                          ·
+                        </span>
+                      )}
+                      <span>{baris}</span>
+                    </Fragment>
+                  ))}
+                </span>
               </Link>
             </div>
           )}
