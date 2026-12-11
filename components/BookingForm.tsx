@@ -11,6 +11,7 @@ import { type Paket, adaHarga, paketTersedia } from "@/lib/paket";
 import { type PilihanArea, areaUntukPaket, hitungBooking, normalisasiJumlah } from "@/lib/hitungBooking";
 import { buatPayloadBooking, buatPesanWa, emailValid } from "@/lib/booking";
 import { NAMA_AREA, TARIF_LEPAS_KUNCI } from "@/lib/tarif-sewa";
+import { ringkasDiskon, teksTingkat } from "@/lib/diskon";
 import AnimatedNumber from "./AnimatedNumber";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api";
@@ -157,6 +158,12 @@ export default function BookingForm({ car, paket, onPaket }: { car: Car; paket: 
       <AnimatedNumber value={hasil.total} format={formatRupiah} className="text-red-600" />
     </div>
   );
+  const barisDiskon = hasil.tingkat && hasil.diskon > 0 && (
+    <div className="flex justify-between gap-3 font-bold text-green-600 dark:text-green-400">
+      <span>{teksTingkat(dict.booking.discountLine, hasil.tingkat)}</span>
+      <AnimatedNumber value={hasil.diskon} format={(n) => `− ${formatRupiah(n)}`} className="shrink-0" />
+    </div>
+  );
 
   return (
     <div id="form-booking" className={`scroll-mt-24 ${kotak}`}>
@@ -208,6 +215,11 @@ export default function BookingForm({ car, paket, onPaket }: { car: Car; paket: 
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={inputClass} />
             </label>
           </div>
+          {harian && (
+            <p className="-mt-1 text-[11px] font-bold text-green-600 dark:text-green-400">
+              {ringkasDiskon(dict.booking.discountTier, " · ")}
+            </p>
+          )}
           <label className="block">
             <span className={labelClass}>{paket === "self_drive" ? dict.area.deliveryLabel : dict.area.label}</span>
             <select
@@ -226,6 +238,7 @@ export default function BookingForm({ car, paket, onPaket }: { car: Car; paket: 
               <span>{dict.booking.rental} {formatRupiah(hasil.tarif)} × {hasil.jumlah} {satuan}</span>
               <AnimatedNumber value={hasil.sewa} format={formatRupiah} className="shrink-0" />
             </div>
+            {barisDiskon}
             {hasil.jenisTambahan !== null && !hasil.dikonfirmasi && area !== "pool" && (
               <div className="flex justify-between gap-3 font-medium text-slate-500 dark:text-slate-400">
                 <span>
@@ -272,6 +285,8 @@ export default function BookingForm({ car, paket, onPaket }: { car: Car; paket: 
                 <Pencil className="h-3 w-3" /> {dict.detail.edit}
               </button>
             </div>
+            {/* Diskon di atas total: di bawahnya terbaca seperti potongan tambahan */}
+            {barisDiskon && <div className="mt-2 text-xs">{barisDiskon}</div>}
             <div className="mt-2 border-t border-slate-200 pt-2 dark:border-slate-700">{total}</div>
             {hasil.dikonfirmasi && (
               <p className="mt-1 text-[11px] font-bold text-amber-600 dark:text-amber-400">

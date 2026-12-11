@@ -1,4 +1,6 @@
 import type { BlogPost } from "@/lib/blog";
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { ringkasDiskon } from "@/lib/diskon";
 
 export const post: BlogPost = {
   slug: "harga-sewa-mobil-manado-2026",
@@ -120,7 +122,7 @@ export const post: BlogPost = {
     {
       type: "ol",
       items: [
-        "**Sewa mingguan atau bulanan?** Tanyakan harga khusus via WhatsApp.",
+        `**Sewa lebih lama, lebih hemat** — ${ringkasDiskon(dictionaries.id.booking.discountTier, ", ")} untuk paket Full day dan Lepas kunci, langsung terpotong di form booking.`,
         "**Pesan jauh hari** — hindari tarif tinggi & kehabisan unit saat musim ramai.",
         "**Pilih mobil sesuai kebutuhan** — city car seperti [Honda Brio](/mobil/honda-brio) sudah cukup untuk 2–3 orang, tak perlu MPV.",
         "**Pertimbangkan lepas kunci** bila Anda nyaman menyetir sendiri.",

@@ -49,6 +49,13 @@ describe("buatPayloadBooking", () => {
     });
   });
 
+  it("diskon durasi: total_price sesudah diskon, dicatat di notes untuk tim (ERP)", () => {
+    const input: InputBooking = { car: mobil(), paket: "full_day", jumlah: 8, area: 1 };
+    const payload = buatPayloadBooking(input, siapkan(input), { ...pemesan, catatan: "Jemput di hotel" });
+    expect(payload.total_price).toBe(5_040_000);
+    expect(payload.notes).toBe("Diskon durasi 10% (− Rp 560.000) — Jemput di hotel");
+  });
+
   it("transfer: dengan sopir, tanpa durasi hari, jumlah trip di catatan", () => {
     const input: InputBooking = { car: xpander, paket: "transfer", jumlah: 2, area: 1 };
     const p = buatPayloadBooking(input, siapkan(input), { ...pemesan, catatan: "Bandara 08.00" });
@@ -99,6 +106,18 @@ describe("buatPesanWa", () => {
     expect(pesan).toContain("📅 Tanggal    : 2026-10-30 s/d 2026-10-31");
     expect(pesan).toContain("✅ Menyetujui Syarat & Ketentuan versi 1 Oktober 2026");
     expect(pesan).not.toContain("Pesona");
+  });
+
+  it("diskon durasi: baris rincian tepat setelah Sewa, total sesudah diskon", () => {
+    const input: InputBooking = { car: mobil(), paket: "full_day", jumlah: 8, area: 1 };
+    const pesan = buatPesanWa(input, siapkan(input), pemesan);
+    expect(pesan).toContain("   • Sewa Rp 700.000 × 8 hari = Rp 5.600.000\n   • Diskon sewa 8+ hari (10%) = − Rp 560.000");
+    expect(pesan).toContain("💰 Est. Total : Rp 5.040.000");
+  });
+
+  it("tanpa diskon tidak ada baris diskon", () => {
+    const input: InputBooking = { car: xpander, paket: "self_drive", jumlah: 2, area: 2 };
+    expect(buatPesanWa(input, siapkan(input), pemesan)).not.toContain("Diskon");
   });
 
   it("menandai biaya yang dikonfirmasi", () => {

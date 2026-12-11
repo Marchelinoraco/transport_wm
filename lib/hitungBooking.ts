@@ -1,6 +1,7 @@
 import type { Car } from "./types";
 import { type Paket, golonganMesin, hargaPaket } from "./paket";
 import { TARIF_LEPAS_KUNCI, TARIF_PELAYANAN } from "./tarif-sewa";
+import { type TingkatDiskon, tingkatUntuk } from "./diskon";
 
 export type Area = 1 | 2 | 3 | 4;
 /** "pool" hanya bermakna untuk lepas kunci: kendaraan diambil & dikembalikan di pool. */
@@ -14,6 +15,9 @@ export type HasilBooking = {
   /** Jumlah hari/trip setelah dinormalisasi. */
   jumlah: number;
   sewa: number;
+  /** Diskon durasi atas `sewa` (paket harian saja); 0 bila tidak ada tingkat yang berlaku. */
+  diskon: number;
+  tingkat: TingkatDiskon | null;
   /** Biaya Area (per hari, full_day) atau antar-jemput (sekali, self_drive). */
   jenisTambahan: "area" | "antar" | null;
   tarifTambahan: number;
@@ -34,8 +38,12 @@ export function hitungBooking({ car, paket, jumlah, area }: InputBooking): Hasil
 
   const n = normalisasiJumlah(jumlah);
   const sewa = tarif * n;
+  // Transfer dihitung per trip, bukan per hari — tidak ikut diskon durasi.
+  const tingkat = paket === "transfer" ? null : tingkatUntuk(n);
+  const diskon = tingkat ? Math.round((sewa * tingkat.persen) / 100) : 0;
+  const dasar = { tarif, jumlah: n, sewa, diskon, tingkat };
   const tanpaTambahan = (dikonfirmasi: boolean, jenis: HasilBooking["jenisTambahan"] = null): HasilBooking => ({
-    tarif, jumlah: n, sewa, jenisTambahan: jenis, tarifTambahan: 0, biayaTambahan: 0, dikonfirmasi, total: sewa,
+    ...dasar, jenisTambahan: jenis, tarifTambahan: 0, biayaTambahan: 0, dikonfirmasi, total: sewa - diskon,
   });
 
   if (paket === "transfer") return tanpaTambahan(area !== 1 && area !== "pool");
@@ -44,7 +52,7 @@ export function hitungBooking({ car, paket, jumlah, area }: InputBooking): Hasil
     if (area === "pool") return tanpaTambahan(false);
     if (area === 4) return tanpaTambahan(true, "antar");
     const antar = TARIF_LEPAS_KUNCI.antarJemput[area];
-    return { tarif, jumlah: n, sewa, jenisTambahan: "antar", tarifTambahan: antar, biayaTambahan: antar, dikonfirmasi: false, total: sewa + antar };
+    return { ...dasar, jenisTambahan: "antar", tarifTambahan: antar, biayaTambahan: antar, dikonfirmasi: false, total: sewa - diskon + antar };
   }
 
   const a = area === "pool" ? 1 : area;
@@ -53,7 +61,7 @@ export function hitungBooking({ car, paket, jumlah, area }: InputBooking): Hasil
   const golongan = golonganMesin(car.engine_cc);
   if (golongan === null) return tanpaTambahan(true, "area");
   const perHari = TARIF_PELAYANAN.area[a][golongan];
-  return { tarif, jumlah: n, sewa, jenisTambahan: "area", tarifTambahan: perHari, biayaTambahan: perHari * n, dikonfirmasi: false, total: sewa + perHari * n };
+  return { ...dasar, jenisTambahan: "area", tarifTambahan: perHari, biayaTambahan: perHari * n, dikonfirmasi: false, total: sewa - diskon + perHari * n };
 }
 
 /** Area yang sah setelah paket diganti: "pool" hanya untuk lepas kunci; pindah ke lepas kunci selalu ke pool. */

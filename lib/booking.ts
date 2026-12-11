@@ -3,6 +3,7 @@ import type { HasilBooking, InputBooking, PilihanArea } from "./hitungBooking";
 import { formatRupiah } from "./whatsapp";
 import { HARGA_BERLAKU_SEJAK, NAMA_AREA } from "./tarif-sewa";
 import { formatTanggal } from "./i18n/format";
+import { labelHari } from "./diskon";
 
 export type DataPemesan = { nama: string; telepon: string; email: string; tanggalMulai: string; catatan: string };
 
@@ -44,6 +45,7 @@ export function buatPayloadBooking(input: InputBooking, hasil: HasilBooking, p: 
   const catatan = [
     input.paket === "transfer" ? `Transfer ${hasil.jumlah} trip` : null,
     input.area === "pool" ? "Ambil & kembalikan di pool" : null,
+    hasil.tingkat && hasil.diskon > 0 ? `Diskon durasi ${hasil.tingkat.persen}% (− ${formatRupiah(hasil.diskon)})` : null,
     p.catatan.trim() || null,
   ].filter(Boolean);
 
@@ -69,6 +71,9 @@ export function buatPesanWa(input: InputBooking, hasil: HasilBooking, p: DataPem
   const selesai = harian && hasil.jumlah > 1 && p.tanggalMulai ? tanggalSelesai(p.tanggalMulai, hasil.jumlah) : "";
 
   const rincian = [`   • Sewa ${formatRupiah(hasil.tarif)} × ${hasil.jumlah} ${satuan} = ${formatRupiah(hasil.sewa)}`];
+  if (hasil.tingkat && hasil.diskon > 0) {
+    rincian.push(`   • Diskon sewa ${labelHari(hasil.tingkat)} hari (${hasil.tingkat.persen}%) = − ${formatRupiah(hasil.diskon)}`);
+  }
   if (hasil.jenisTambahan === "area") {
     rincian.push(
       hasil.dikonfirmasi

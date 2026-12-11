@@ -1,4 +1,6 @@
 import type { BlogPost } from "@/lib/blog";
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { ringkasDiskon } from "@/lib/diskon";
 
 export const post: BlogPost = {
   slug: "sewa-mobil-bandara-sam-ratulangi",
@@ -92,7 +94,7 @@ export const post: BlogPost = {
     },
     {
       type: "callout",
-      text: "💡 **Tip:** baru mendarat dan langsung ke hotel? Pilih paket **Transfer sekali jalan** — mulai Rp 300.000 (Avanza). Untuk sewa mingguan atau bulanan, tanyakan harga khusus via WhatsApp.",
+      text: `💡 **Tip:** baru mendarat dan langsung ke hotel? Pilih paket **Transfer sekali jalan** — mulai Rp 300.000 (Avanza). Butuh mobil beberapa hari? Sewa Full day atau Lepas kunci ${ringkasDiskon(dictionaries.id.booking.discountTier, ", ")}.`,
     },
     { type: "h2", text: "Mobil rekomendasi sesuai kebutuhan" },
     {

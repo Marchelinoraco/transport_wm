@@ -19,6 +19,9 @@ const SEMUA = ["app", "components", "lib"].flatMap((d) => berkas(join(AKAR, d)))
  * Situs pernah menjanjikan diskon 10% mingguan / 20% bulanan dan memuat
  * tabel harga hasil estimasi. Janji itu tidak berlaku sejak daftar harga
  * 1 Okt 2026 — teks yang mengulanginya adalah janji palsu kepada pelanggan.
+ * Promo diskon durasi (11 Des 2026) yang berlaku ditulis HANYA sebagai angka
+ * di DISKON_DURASI (lib/tarif-sewa.ts) dan disusun lewat lib/diskon.ts, jadi
+ * persen yang diketik tangan di teks tetap tertangkap di sini.
  */
 describe("teks situs", () => {
   it.each([
