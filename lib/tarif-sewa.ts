@@ -51,6 +51,12 @@ export const TARIF_LEPAS_KUNCI = {
  * persen dari harga sewa (tarif × hari) mulai jumlah hari tertentu, untuk paket
  * harian (Full day & Lepas kunci). Biaya Area, antar-jemput, over time, dan
  * denda tidak dipotong; Transfer tidak didiskon. Urut naik menurut minHari.
+ *
+ * MENGAKHIRI PROMO: jangan sekadar mengosongkan daftar ini — metadata /promo
+ * (tingkatDiskon()[0]) gagal build, dan kalimat FAQ ({tingkat}), kartu /promo,
+ * keterangan form booking, /rental-mobil-manado, serta dua artikel blog jadi
+ * kalimat kosong. Sapu teks itu dulu, dan hapus juga info tambahan & judul
+ * "Hemat" di Google Ads (_iklan-google-ads/transport).
  */
 export const DISKON_DURASI: readonly { minHari: number; persen: number }[] = [
   { minHari: 4, persen: 5 },
