@@ -178,7 +178,8 @@ const id = {
     lateReturnNote: "/jam",
     askPrice: "Tanya harga",
     validSince: "Harga berlaku sejak {date} · dapat berubah sewaktu-waktu",
-    priceChip: "Mulai {price}/hari",
+    priceChipSelfDrive: "Lepas kunci mulai {price}/hari",
+    priceChipDriver: "Dengan sopir mulai {price}/hari",
   },
   area: {
     label: "Area tujuan",
@@ -494,7 +495,8 @@ const en: Dictionary = {
     lateReturnNote: "/hour",
     askPrice: "Ask for price",
     validSince: "Rates valid from {date} · subject to change",
-    priceChip: "From {price}/day",
+    priceChipSelfDrive: "Self-drive from {price}/day",
+    priceChipDriver: "With driver from {price}/day",
   },
   area: {
     label: "Destination area",
@@ -804,7 +806,8 @@ const zh: Dictionary = {
     lateReturnNote: "/小时",
     askPrice: "询价",
     validSince: "价格自 {date} 起生效 · 如有变动以确认为准",
-    priceChip: "{price}/天起",
+    priceChipSelfDrive: "自驾 {price}/天起",
+    priceChipDriver: "含司机 {price}/天起",
   },
   area: {
     label: "目的地区域",
@@ -1116,7 +1119,8 @@ const ko: Dictionary = {
     lateReturnNote: "/시간",
     askPrice: "가격 문의",
     validSince: "{date}부터 적용되는 요금 · 변동될 수 있음",
-    priceChip: "{price}/일부터",
+    priceChipSelfDrive: "자차 운전 {price}/일부터",
+    priceChipDriver: "기사 포함 {price}/일부터",
   },
   area: {
     label: "목적지 지역",
