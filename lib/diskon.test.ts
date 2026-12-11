@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isiFaq, labelHari, ringkasDiskon, tingkatDiskon, tingkatUntuk } from "./diskon";
+import { isiFaq, labelHari, ringkasDiskon, teksPromo, tingkatDiskon, tingkatUntuk } from "./diskon";
 import { dictionaries, locales } from "./i18n/dictionaries";
 
 describe("tingkat diskon durasi", () => {
@@ -40,5 +40,19 @@ describe("FAQ diskon", () => {
     const faq = isiFaq(dictionaries[l].faq.items, dictionaries[l].booking.discountTier);
     for (const f of faq) expect(f.a).not.toContain("{");
     expect(JSON.stringify(dictionaries.id.faq.items)).not.toMatch(/mingguan|bulanan/);
+  });
+});
+
+describe("teksPromo (label promo beranda & landing)", () => {
+  it("bahasa Indonesia: semua tingkat dari konstanta", () => {
+    expect(teksPromo(dictionaries.id.paket.promoChip, dictionaries.id.booking.discountTier)).toBe(
+      "Promo: 4–7 hari hemat 5% · 8+ hari hemat 10%",
+    );
+  });
+
+  it("bahasa Inggris tanpa titik dua ganda", () => {
+    expect(teksPromo(dictionaries.en.paket.promoChip, dictionaries.en.booking.discountTier)).toBe(
+      "Promo: 4–7 days, save 5% · 8+ days, save 10%",
+    );
   });
 });

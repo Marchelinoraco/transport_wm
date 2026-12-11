@@ -24,6 +24,8 @@ import Faq from "./Faq";
 import FleetMarquee from "./FleetMarquee";
 import { fill } from "@/lib/i18n/format";
 import { barisChipHarga } from "@/lib/chipHarga";
+import { teksPromo } from "@/lib/diskon";
+import PromoDiskonChip from "./PromoDiskonChip";
 
 const HERO_INTERVAL = 6000;
 
@@ -46,6 +48,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
   }, [heroIdx, heroImages.length]);
 
   const chipHarga = barisChipHarga(cars, dict.paket, formatRupiah);
+  const promo = teksPromo(dict.paket.promoChip, dict.booking.discountTier);
 
   const featured = cars
     .filter((c) => c.badge === "POPULER" || c.badge === "BARU")
@@ -168,6 +171,11 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
                   ))}
                 </span>
               </Link>
+            </div>
+          )}
+          {promo && (
+            <div className="mt-3 animate-fade-in-up" style={{ animationDelay: "330ms" }}>
+              <PromoDiskonChip teks={promo} />
             </div>
           )}
 

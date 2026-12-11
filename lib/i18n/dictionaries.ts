@@ -182,6 +182,7 @@ const id = {
     validSince: "Harga berlaku sejak {date} · dapat berubah sewaktu-waktu",
     priceChipSelfDrive: "Lepas kunci mulai {price}/hari",
     priceChipDriver: "Dengan sopir mulai {price}/hari",
+    promoChip: "Promo: {tingkat}",
   },
   area: {
     label: "Area tujuan",
@@ -473,7 +474,7 @@ const en: Dictionary = {
     errDate: "Please pick a start date.",
     package: "Choose a package",
     rental: "Rental",
-    discountTier: "{hari} days: save {persen}%",
+    discountTier: "{hari} days, save {persen}%",
     discountLine: "Rental discount, {hari} days ({persen}%)",
     plusConfirmed: "+ charges confirmed via WhatsApp",
     included: "Included",
@@ -501,6 +502,7 @@ const en: Dictionary = {
     validSince: "Rates valid from {date} · subject to change",
     priceChipSelfDrive: "Self-drive from {price}/day",
     priceChipDriver: "With driver from {price}/day",
+    promoChip: "Promo: {tingkat}",
   },
   area: {
     label: "Destination area",
@@ -814,6 +816,7 @@ const zh: Dictionary = {
     validSince: "价格自 {date} 起生效 · 如有变动以确认为准",
     priceChipSelfDrive: "自驾 {price}/天起",
     priceChipDriver: "含司机 {price}/天起",
+    promoChip: "优惠：{tingkat}",
   },
   area: {
     label: "目的地区域",
@@ -1129,6 +1132,7 @@ const ko: Dictionary = {
     validSince: "{date}부터 적용되는 요금 · 변동될 수 있음",
     priceChipSelfDrive: "자차 운전 {price}/일부터",
     priceChipDriver: "기사 포함 {price}/일부터",
+    promoChip: "프로모션: {tingkat}",
   },
   area: {
     label: "목적지 지역",

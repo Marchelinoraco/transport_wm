@@ -39,3 +39,12 @@ export function isiFaq<T extends { q: string; a: string }>(items: readonly T[], 
   const tingkat = ringkasDiskon(templatTingkat, ", ");
   return items.map((f) => ({ ...f, a: fill(f.a, { tingkat }) }));
 }
+
+/**
+ * Label promo (beranda & landing); null bila tidak ada tingkat diskon, sehingga label ini saja yang
+ * hilang. Mengakhiri promo tetap butuh sapu teks — lihat catatan di DISKON_DURASI.
+ */
+export function teksPromo(templatPromo: string, templatTingkat: string): string | null {
+  if (tingkatDiskon().length === 0) return null;
+  return fill(templatPromo, { tingkat: ringkasDiskon(templatTingkat, " · ") });
+}

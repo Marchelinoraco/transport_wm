@@ -7,6 +7,9 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { renderInline } from "@/components/BlogContent";
 import { waLink } from "@/lib/whatsapp";
 import { SITE_URL } from "@/lib/site";
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { teksPromo } from "@/lib/diskon";
+import PromoDiskonChip from "@/components/PromoDiskonChip";
 
 export type LandingContent = {
   /** Label kecil di atas judul */
@@ -30,6 +33,9 @@ export type LandingContent = {
   /** Nama untuk breadcrumb terakhir */
   breadcrumbName: string;
 };
+
+// Landing berbahasa Indonesia (SEO lokal & halaman tujuan iklan) — promo di iklan wajib tercantum di sini.
+const PROMO = teksPromo(dictionaries.id.paket.promoChip, dictionaries.id.booking.discountTier);
 
 export default function LandingTemplate(c: LandingContent) {
   const breadcrumbJsonLd = {
@@ -66,6 +72,13 @@ export default function LandingTemplate(c: LandingContent) {
               {c.intro}
             </p>
           </ScrollReveal>
+          {PROMO && (
+            <ScrollReveal delay={200}>
+              <div className="mt-5">
+                <PromoDiskonChip teks={PROMO} />
+              </div>
+            </ScrollReveal>
+          )}
           <ScrollReveal delay={240}>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
