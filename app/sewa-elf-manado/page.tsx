@@ -38,7 +38,7 @@ export default async function Page() {
         `Kapasitas ${sampai}`,
         "Sudah termasuk sopir",
         "Antar-jemput Bandara Sam Ratulangi",
-        "Full day 12 jam dengan sopir",
+        "Full day 12 jam atau Transfer",
       ]}
       carsHeading="Pilihan Elf di Manado"
       cars={unitElf(cars)}
