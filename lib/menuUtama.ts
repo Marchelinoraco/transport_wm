@@ -9,7 +9,6 @@ export type TautanMenu = { href: string; label: string };
 export function menuUtama(dict: Dictionary, varian: "notch" | "panel"): TautanMenu[] {
   return [
     { href: "/", label: dict.nav.home },
-    { href: "/katalog", label: dict.nav.catalog },
     { href: "/promo", label: dict.nav.promo },
     { href: "/blog", label: dict.nav.blog },
     { href: "/tentang", label: dict.nav.about },

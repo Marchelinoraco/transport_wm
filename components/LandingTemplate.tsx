@@ -82,7 +82,7 @@ export default function LandingTemplate(c: LandingContent) {
           <ScrollReveal delay={240}>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
-                href="/katalog"
+                href="/#armada"
                 className="group inline-flex items-center gap-2 rounded-[2rem] bg-red-600 px-7 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl shadow-red-600/20 transition hover:-translate-y-0.5 hover:bg-red-700 active:scale-95"
               >
                 Lihat Semua Armada
@@ -142,8 +142,8 @@ export default function LandingTemplate(c: LandingContent) {
           )}
 
           <div className="mt-8">
-            <Link href="/katalog" className="text-sm font-medium text-red-600 hover:underline">
-              Lihat katalog lengkap →
+            <Link href="/#armada" className="text-sm font-medium text-red-600 hover:underline">
+              Lihat semua armada →
             </Link>
           </div>
         </div>

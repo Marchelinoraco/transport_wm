@@ -60,7 +60,6 @@ export default function Footer() {
   const { dict } = useLang();
 
   const menu = [
-    { href: "/katalog", label: dict.nav.catalog },
     { href: "/banding", label: dict.footer.compare },
     { href: "/promo", label: dict.nav.promo },
     { href: "/blog", label: dict.nav.blog },

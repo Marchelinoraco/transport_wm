@@ -5,7 +5,7 @@ import { dictionaries, locales } from "./i18n/dictionaries";
 describe("menuUtama", () => {
   it.each(locales)("%s: Syarat & Ketentuan ada di deretan menu utama, setelah Tentang", (l) => {
     const href = menuUtama(dictionaries[l], "notch").map((m) => m.href);
-    expect(href).toEqual(["/", "/katalog", "/promo", "/blog", "/tentang", "/syarat-ketentuan"]);
+    expect(href).toEqual(["/", "/promo", "/blog", "/tentang", "/syarat-ketentuan"]);
   });
 
   it("notch memakai label pendek, panel HP memakai label lengkap", () => {

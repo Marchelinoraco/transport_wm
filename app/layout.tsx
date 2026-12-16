@@ -23,7 +23,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Rental Mobil & Transportasi Manado | Welcome Manado Transport",
+    default: SITE.title,
     template: "%s | Welcome Manado Transport",
   },
   description: SITE.description,
@@ -40,9 +40,8 @@ export const metadata: Metadata = {
     "Welcome Manado Transport",
   ],
   openGraph: {
-    title: "Rental Mobil & Transportasi Manado | Welcome Manado Transport",
-    description:
-      "Sewa mobil & transportasi terbaik di Kota Manado. Pesan mudah via WhatsApp.",
+    title: SITE.title,
+    description: SITE.description,
     url: SITE_URL,
     siteName: SITE.name,
     type: "website",
