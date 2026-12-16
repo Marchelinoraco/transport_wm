@@ -24,9 +24,11 @@ export const SITE = {
   streetAddress: "Grha Merdeka, Jl. AA. Maramis No. 17, Kairagi Dua",
   postalCode: "95254",
   url: SITE_URL,
-  /** Deskripsi default untuk metadata & structured data */
+  /** Judul default beranda — diawali kata kunci utama "sewa mobil manado" (16 Des 2026). */
+  title: "Sewa Mobil Manado — Lepas Kunci & Dengan Sopir | Welcome Manado Transport",
+  /** Deskripsi default untuk metadata & structured data (≤ 160 karakter, diawali kata kunci). */
   description:
-    "Welcome Manado Transport — layanan rental mobil & transportasi terpercaya di Kota Manado, Sulawesi Utara. Paket Full day dengan sopir, transfer bandara, atau lepas kunci. Pesan mudah via WhatsApp.",
+    "Sewa mobil Manado lepas kunci atau dengan sopir: Brio, Avanza, Innova, Hiace, Elf, hingga Alphard. Jemput Bandara Sam Ratulangi, pesan mudah via WhatsApp.",
   city: "Manado",
   region: "Sulawesi Utara",
   regionCode: "ID-SA",

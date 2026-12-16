@@ -31,10 +31,10 @@ const id = {
   },
   hero: {
     badge: "Layanan Transportasi Welcome Manado",
-    title1: "Rental Mobil &",
-    title2: "Transportasi Manado",
+    title1: "Sewa Mobil",
+    title2: "Manado",
     subtitle:
-      "Jelajahi keindahan Manado, Tomohon, hingga Likupang dengan mobil pilihan terbaik. Proses mudah, harga transparan, langsung lewat WhatsApp.",
+      "Sewa mobil lepas kunci atau dengan sopir untuk menjelajah Manado, Tomohon, hingga Likupang. Proses mudah, harga transparan, langsung lewat WhatsApp.",
     ctaCatalog: "Jelajahi Armada",
     ctaWa: "Hubungi WhatsApp",
     waMessage: "Halo Welcome Manado Transport, saya ingin menyewa mobil di Manado.",
@@ -356,10 +356,10 @@ const en: Dictionary = {
   },
   hero: {
     badge: "Welcome Manado Transportation Service",
-    title1: "Car Rental &",
-    title2: "Transport in Manado",
+    title1: "Car Rental",
+    title2: "in Manado",
     subtitle:
-      "Explore the beauty of Manado, Tomohon, and Likupang with the best selection of cars. Easy process, transparent prices, directly via WhatsApp.",
+      "Self-drive or with-driver car rental to explore Manado, Tomohon, and Likupang. Easy process, transparent prices, directly via WhatsApp.",
     ctaCatalog: "Explore Fleet",
     ctaWa: "Contact WhatsApp",
     waMessage: "Hello Welcome Manado Transport, I would like to rent a car in Manado.",
@@ -678,10 +678,10 @@ const zh: Dictionary = {
   },
   hero: {
     badge: "Welcome Manado 交通服务",
-    title1: "美娜多租车 &",
-    title2: "交通服务",
+    title1: "美娜多",
+    title2: "租车服务",
     subtitle:
-      "乘坐精选好车，探索美娜多、托莫洪和利库庞的美景。流程简单，价格透明，直接通过 WhatsApp 预订。",
+      "自驾或含司机租车，畅游美娜多、托莫洪和利库庞。流程简单，价格透明，直接通过 WhatsApp 预订。",
     ctaCatalog: "浏览车队",
     ctaWa: "联系 WhatsApp",
     waMessage: "您好 Welcome Manado Transport，我想在美娜多租车。",
@@ -997,10 +997,10 @@ const ko: Dictionary = {
   },
   hero: {
     badge: "Welcome Manado 교통 서비스",
-    title1: "마나도 렌터카 &",
-    title2: "교통 서비스",
+    title1: "마나도",
+    title2: "렌터카",
     subtitle:
-      "엄선된 차량으로 마나도, 토모혼, 리쿠팡의 아름다움을 만나보세요. 간편한 절차, 투명한 가격, WhatsApp으로 바로 예약.",
+      "셀프 드라이브 또는 기사 포함 렌터카로 마나도, 토모혼, 리쿠팡을 여행하세요. 간편한 절차, 투명한 가격, WhatsApp으로 바로 예약.",
     ctaCatalog: "차량 둘러보기",
     ctaWa: "WhatsApp 문의",
     waMessage: "안녕하세요 Welcome Manado Transport, 마나도에서 차량을 렌트하고 싶습니다.",
