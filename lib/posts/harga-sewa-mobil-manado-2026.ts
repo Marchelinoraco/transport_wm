@@ -22,7 +22,7 @@ export const post: BlogPost = {
     "harga rental mobil manado 2026",
   ],
   date: "2026-05-28",
-  updated: "2026-11-19",
+  updated: "2026-12-15",
   cover: "/images/cars/toyota-avanza.png",
   coverAlt: "Toyota Avanza, pilihan populer rental mobil murah di Manado",
   category: "Tarif & Harga",
@@ -49,7 +49,7 @@ export const post: BlogPost = {
       type: "table",
       caption: "Daftar harga resmi, berlaku sejak 1 Oktober 2026 (Rupiah). — berarti paket itu tidak tersedia untuk unit tersebut.",
       headers: ["Unit", "Full day (12 jam, dengan sopir)", "Transfer sekali jalan", "Lepas kunci / hari", "Over time / jam"],
-      // Salinan harga per unit di admin (api /transportations), dicek 19 Nov 2026.
+      // Salinan harga per unit di admin (api /transportations), dicek 19 Nov 2026; Elf (mitra) ditambah 15 Des 2026.
       rows: [
         ["[Honda Brio](/mobil/honda-brio)", "—", "—", "Rp 350.000", "—"],
         ["[Toyota Agya](/mobil/toyota-agya)", "—", "—", "Rp 350.000", "—"],
@@ -59,6 +59,7 @@ export const post: BlogPost = {
         ["[Toyota Innova Zenix G (2023)](/mobil/toyota-innova-zenix)", "Rp 1.250.000", "Rp 500.000", "—", "Rp 50.000"],
         ["[Toyota Innova Zenix Q Captain Seat (2023)](/mobil/toyota-innova-zenix-q-captain-seat-2023)", "Rp 1.750.000", "Rp 700.000", "—", "Rp 75.000"],
         ["[Toyota Hiace Commuter 14 pax](/mobil/hiace-commuter)", "Rp 1.500.000", "Rp 700.000", "—", "Rp 100.000"],
+        ["[Isuzu Elf Long 20 kursi](/mobil/isuzu-elf-long)", "Rp 1.500.000", "Rp 1.000.000", "—", "Rp 100.000"],
         ["[Toyota Hiace Premio 14 pax (2023)](/mobil/hiace-premio)", "Rp 2.000.000", "Rp 800.000", "—", "Rp 100.000"],
         ["[Bus 30 Seat](/mobil/bus-3033-seater)", "Rp 2.300.000", "Rp 1.200.000", "—", "Rp 100.000"],
         ["[Toyota Fortuner (2020–2023)](/mobil/toyota-fortuner)", "Rp 2.500.000", "Rp 1.000.000", "—", "Rp 150.000"],
@@ -68,7 +69,7 @@ export const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Pergi rombongan 10–14 orang? Lihat pilihan dan harga di halaman [sewa Hiace Manado](/sewa-hiace-manado). Baru mendarat di Manado? Baca [panduan sewa mobil dari Bandara Sam Ratulangi](/blog/sewa-mobil-bandara-sam-ratulangi) — paket Transfer sekali jalan biasanya paling hemat untuk antar-jemput bandara.",
+      text: "Pergi rombongan 10–14 orang? Lihat pilihan dan harga di halaman [sewa Hiace Manado](/sewa-hiace-manado). Rombongan sampai 20 orang? Pilih [sewa Elf Manado](/sewa-elf-manado). Baru mendarat di Manado? Baca [panduan sewa mobil dari Bandara Sam Ratulangi](/blog/sewa-mobil-bandara-sam-ratulangi) — paket Transfer sekali jalan biasanya paling hemat untuk antar-jemput bandara.",
     },
     { type: "h2", text: "Faktor yang memengaruhi harga sewa" },
     {
