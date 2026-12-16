@@ -26,7 +26,7 @@ export default function BandingPage() {
           {dict.compare.emptyDesc}
         </p>
         <Link
-          href="/katalog"
+          href="/#armada"
           className="mt-10 inline-flex items-center gap-2 rounded-2xl bg-red-600 px-7 py-3.5 text-xs font-black uppercase tracking-widest text-white shadow-xl shadow-red-600/20 transition hover:-translate-y-0.5 hover:bg-red-700 active:scale-95"
         >
           <ArrowLeft className="h-4 w-4" /> {dict.compare.toCatalog}
@@ -165,7 +165,7 @@ export default function BandingPage() {
       </div>
 
       <div className="mt-10">
-        <Link href="/katalog" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-red-600 hover:underline">
+        <Link href="/#armada" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-red-600 hover:underline">
           <ArrowLeft className="h-4 w-4" /> {dict.compare.addMore}
         </Link>
       </div>

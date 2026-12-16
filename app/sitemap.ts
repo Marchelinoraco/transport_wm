@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sewa-alphard-manado",
   ];
 
-  const staticPages = ["", "/katalog", "/promo", "/banding", "/tentang", "/syarat-ketentuan", "/blog", ...landingPages].map((p) => ({
+  const staticPages = ["", "/promo", "/banding", "/tentang", "/syarat-ketentuan", "/blog", ...landingPages].map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

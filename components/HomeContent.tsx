@@ -160,7 +160,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
           {chipHarga.length > 0 && (
             <div className="mt-6 animate-fade-in-up" style={{ animationDelay: "300ms" }}>
               <Link
-                href="/katalog"
+                href="/#armada"
                 className="kilau kilau-loop relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-white px-5 py-2 text-sm font-black text-red-600 shadow-lg shadow-red-900/20 transition hover:-translate-y-0.5 md:rounded-full"
               >
                 <Tag className="h-4 w-4 shrink-0" />
@@ -191,7 +191,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
             style={{ animationDelay: "360ms" }}
           >
             <Link
-              href="/katalog"
+              href="/#armada"
               className="group inline-flex items-center gap-2 rounded-[2rem] bg-red-600 px-8 py-4 text-sm font-black uppercase tracking-widest text-white shadow-xl shadow-red-600/20 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-red-600/30 active:scale-95"
             >
               {dict.hero.ctaCatalog}
@@ -400,7 +400,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
                     <MessageCircle className="h-5 w-5" /> {dict.home.ctaWa}
                   </a>
                   <Link
-                    href="/katalog"
+                    href="/#armada"
                     className="inline-flex items-center gap-2 rounded-[2rem] border-2 border-white/30 px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition hover:bg-white/10 active:scale-95"
                   >
                     {dict.home.ctaCatalog} <ArrowRight className="h-4 w-4" />
