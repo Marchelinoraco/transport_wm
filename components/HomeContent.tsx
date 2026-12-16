@@ -28,6 +28,9 @@ import { teksPromo } from "@/lib/diskon";
 import PromoDiskonChip from "./PromoDiskonChip";
 import { saringArmada, pilihanFilter, type FilterArmada } from "@/lib/armadaBeranda";
 
+/** Lebar foto kartu di grid beranda (1 / 2 / 3 / 4 kolom), supaya browser tidak mengunduh foto lebih besar dari yang tampil. */
+const UKURAN_FOTO_ARMADA = "(max-width:640px) 100vw, (max-width:1024px) 50vw, (max-width:1280px) 33vw, 300px";
+
 const HERO_INTERVAL = 6000;
 
 export default function HomeContent({ cars }: { cars: Car[] }) {
@@ -338,10 +341,11 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
             </div>
           )}
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {/* 4 kolom hanya mulai xl (≥1280px): di bawahnya kartu terlalu sempit untuk nama + status + harga. */}
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6">
             {armada.map((car, i) => (
-              <ScrollReveal key={car.id} delay={Math.min(i, 5) * 60}>
-                <CarCard car={car} />
+              <ScrollReveal key={car.id} delay={Math.min(i, 5) * 60} className="h-full">
+                <CarCard car={car} sizes={UKURAN_FOTO_ARMADA} />
               </ScrollReveal>
             ))}
           </div>

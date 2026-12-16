@@ -130,7 +130,7 @@ export default function LandingTemplate(c: LandingContent) {
           {c.cars.length > 0 ? (
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {c.cars.map((car, i) => (
-                <ScrollReveal key={car.id} delay={i * 50}>
+                <ScrollReveal key={car.id} delay={i * 50} className="h-full">
                   <CarCard car={car} />
                 </ScrollReveal>
               ))}
