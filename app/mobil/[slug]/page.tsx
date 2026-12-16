@@ -73,7 +73,7 @@ export default async function CarDetail({ params }: { params: { slug: string } }
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Beranda", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Katalog", item: `${SITE_URL}/katalog` },
+      { "@type": "ListItem", position: 2, name: "Armada", item: `${SITE_URL}/#armada` },
       { "@type": "ListItem", position: 3, name: car.name, item: `${SITE_URL}/mobil/${car.slug}` },
     ],
   };

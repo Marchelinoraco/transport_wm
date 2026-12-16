@@ -242,7 +242,7 @@ const id = {
     items: [
       {
         q: "Bagaimana cara memesan / booking mobil?",
-        a: "Pilih mobil di katalog, lihat detail & foto, lalu isi form booking. Data Anda tercatat dan Anda langsung diarahkan ke WhatsApp dengan pesan terformat otomatis. Tim kami langsung membantu konfirmasi.",
+        a: "Pilih mobil di daftar armada beranda, lihat detail & foto, lalu isi form booking. Data Anda tercatat dan Anda langsung diarahkan ke WhatsApp dengan pesan terformat otomatis. Tim kami langsung membantu konfirmasi.",
       },
       {
         q: "Area mana saja yang dilayani?",
@@ -309,7 +309,7 @@ const id = {
     counted: "mobil dibandingkan",
     emptyTitle: "Belum Ada Mobil Dibandingkan",
     emptyDesc:
-      "Pilih 2-3 mobil dari katalog (klik ikon banding di kartu mobil) untuk membandingkan spesifikasinya berdampingan.",
+      "Pilih 2-3 mobil dari daftar armada (klik ikon banding di kartu mobil) untuk membandingkan spesifikasinya berdampingan.",
     toCatalog: "Lihat Armada",
     clearAll: "Kosongkan semua",
     spec: "Spesifikasi",
@@ -567,7 +567,7 @@ const en: Dictionary = {
     items: [
       {
         q: "How do I book a car?",
-        a: "Choose a car in the catalog, view details & photos, then fill in the booking form. Your data is recorded and you are directed to WhatsApp with an auto-formatted message. Our team will confirm right away.",
+        a: "Choose a car from the fleet list on the home page, view details & photos, then fill in the booking form. Your data is recorded and you are directed to WhatsApp with an auto-formatted message. Our team will confirm right away.",
       },
       {
         q: "Which areas do you serve?",
@@ -634,7 +634,7 @@ const en: Dictionary = {
     counted: "cars compared",
     emptyTitle: "No Cars to Compare Yet",
     emptyDesc:
-      "Pick 2-3 cars from the catalog (click the compare icon on a car card) to compare their specs side by side.",
+      "Pick 2-3 cars from the fleet list (click the compare icon on a car card) to compare their specs side by side.",
     toCatalog: "View Fleet",
     clearAll: "Clear all",
     spec: "Specification",
@@ -886,7 +886,7 @@ const zh: Dictionary = {
     items: [
       {
         q: "如何预订车辆？",
-        a: "在目录中选择车辆，查看详情和照片，然后填写预订表单。您的信息会被记录，并自动跳转到 WhatsApp 发送格式化消息。我们的团队会立即确认。",
+        a: "在首页车辆列表中选择车辆，查看详情和照片，然后填写预订表单。您的信息会被记录，并自动跳转到 WhatsApp 发送格式化消息。我们的团队会立即确认。",
       },
       {
         q: "服务哪些区域？",
@@ -952,7 +952,7 @@ const zh: Dictionary = {
     title: "车辆对比",
     counted: "辆车对比中",
     emptyTitle: "还没有要对比的车辆",
-    emptyDesc: "从目录中选择 2-3 辆车（点击车辆卡片上的对比图标）即可并排比较规格。",
+    emptyDesc: "从车辆列表中选择 2-3 辆车（点击车辆卡片上的对比图标）即可并排比较规格。",
     toCatalog: "查看车辆",
     clearAll: "清空全部",
     spec: "规格",
@@ -1207,7 +1207,7 @@ const ko: Dictionary = {
     items: [
       {
         q: "차량 예약은 어떻게 하나요?",
-        a: "목록에서 차량을 선택해 상세 정보와 사진을 확인한 뒤 예약 양식을 작성하세요. 정보가 기록되고 자동 형식의 메시지와 함께 WhatsApp으로 연결됩니다. 저희 팀이 바로 확인해 드립니다.",
+        a: "홈페이지에서 차량을 선택해 상세 정보와 사진을 확인한 뒤 예약 양식을 작성하세요. 정보가 기록되고 자동 형식의 메시지와 함께 WhatsApp으로 연결됩니다. 저희 팀이 바로 확인해 드립니다.",
       },
       {
         q: "어느 지역까지 서비스하나요?",
@@ -1274,7 +1274,7 @@ const ko: Dictionary = {
     counted: "대 비교 중",
     emptyTitle: "비교할 차량이 없습니다",
     emptyDesc:
-      "목록에서 2-3대의 차량을 선택하면(차량 카드의 비교 아이콘 클릭) 사양을 나란히 비교할 수 있습니다.",
+      "홈페이지에서 2-3대의 차량을 선택하면(차량 카드의 비교 아이콘 클릭) 사양을 나란히 비교할 수 있습니다.",
     toCatalog: "차량 보기",
     clearAll: "전체 비우기",
     spec: "사양",
