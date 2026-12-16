@@ -111,7 +111,7 @@ export const post: BlogPost = {
     {
       type: "ol",
       items: [
-        "Buka [katalog mobil Welcome Manado Transport](/katalog) dan pilih unit yang sesuai kebutuhan.",
+        "Buka [daftar armada Welcome Manado Transport](/#armada) dan pilih unit yang sesuai kebutuhan.",
         "Klik tombol WhatsApp di halaman mobil — pesan otomatis terisi.",
         "Beri tahu jadwal kedatangan, nomor penerbangan (opsional), dan tujuan Anda.",
         "Tim kami konfirmasi ketersediaan, tarif final, dan titik penjemputan di bandara.",

@@ -43,7 +43,7 @@ export const post: BlogPost = {
     { type: "h2", text: "Daftar harga sewa mobil di Manado 2026" },
     {
       type: "p",
-      text: "Berikut daftar harga resmi per unit yang tersedia di [katalog Welcome Manado Transport](/katalog):",
+      text: "Berikut daftar harga resmi per unit yang tersedia di [daftar armada Welcome Manado Transport](/#armada):",
     },
     {
       type: "table",
@@ -133,7 +133,7 @@ export const post: BlogPost = {
     },
     {
       type: "p",
-      text: "Dengan memahami struktur harga di atas, Anda bisa menyusun anggaran perjalanan di Manado dengan lebih tenang. Saat siap, cukup buka [katalog Welcome Manado Transport](/katalog) dan hubungi kami via WhatsApp — harga final dikonfirmasi langsung, tanpa biaya tersembunyi.",
+      text: "Dengan memahami struktur harga di atas, Anda bisa menyusun anggaran perjalanan di Manado dengan lebih tenang. Saat siap, cukup buka [daftar armada Welcome Manado Transport](/#armada) dan hubungi kami via WhatsApp — harga final dikonfirmasi langsung, tanpa biaya tersembunyi.",
     },
   ],
 };

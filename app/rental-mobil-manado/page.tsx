@@ -71,7 +71,7 @@ export default async function Page() {
         },
         {
           heading: "Cara pesan rental mobil",
-          body: "Pilih mobil di [katalog](/katalog), isi tanggal dan tujuan di form booking — harga paket, jumlah hari, dan Biaya Area dihitung otomatis — lalu kirim ke WhatsApp. Tim kami mengonfirmasi ketersediaan dan harga final lewat WhatsApp.",
+          body: "Pilih mobil di [daftar armada](/#armada), isi tanggal dan tujuan di form booking — harga paket, jumlah hari, dan Biaya Area dihitung otomatis — lalu kirim ke WhatsApp. Tim kami mengonfirmasi ketersediaan dan harga final lewat WhatsApp.",
         },
       ]}
     />

@@ -59,7 +59,7 @@ export default function CarDetailBody({ car, serupa }: { car: Car; serupa: Car[]
       <nav className="mb-6 flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-slate-400">
         <Link href="/" className="transition hover:text-red-600">{dict.car.breadcrumbHome}</Link>
         <ChevronRight className="h-3 w-3" />
-        <Link href="/katalog" className="transition hover:text-red-600">{dict.car.breadcrumbCatalog}</Link>
+        <Link href="/#armada" className="transition hover:text-red-600">{dict.car.breadcrumbCatalog}</Link>
         <ChevronRight className="h-3 w-3" />
         <span className="text-slate-700 dark:text-slate-200">{car.name}</span>
       </nav>

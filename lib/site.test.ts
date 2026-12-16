@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { businessJsonLd, MAIN_SITE_URL, SOSMED_URL, MAPS_URL } from "./site";
+import { businessJsonLd, MAIN_SITE_URL, SOSMED_URL, MAPS_URL, SITE } from "./site";
+import { dictionaries } from "./i18n/dictionaries";
 
 describe("businessJsonLd", () => {
   it("rentang harga mengikuti daftar harga 1 Okt 2026 (transfer Avanza s/d Full day Alphard 2022–2026)", () => {
@@ -41,5 +42,25 @@ describe("businessJsonLd", () => {
       name: "PT. Welcome Manado Wisata",
       url: MAIN_SITE_URL,
     });
+  });
+});
+
+// 16 Des 2026: beranda membidik "sewa mobil manado" (Search Console: posisi 27),
+// seperti pesaing yang judul & H1-nya memuat kata kunci persis itu.
+describe("judul & H1 beranda", () => {
+  it("judul situs diawali kata kunci 'Sewa Mobil Manado'", () => {
+    expect(SITE.title).toBe("Sewa Mobil Manado — Lepas Kunci & Dengan Sopir | Welcome Manado Transport");
+  });
+
+  it("deskripsi diawali kata kunci, menyebut kedua paket, dan muat di hasil Google", () => {
+    expect(SITE.description.startsWith("Sewa mobil Manado")).toBe(true);
+    expect(SITE.description).toContain("lepas kunci");
+    expect(SITE.description).toContain("dengan sopir");
+    expect(SITE.description.length).toBeLessThanOrEqual(160);
+  });
+
+  it("H1 beranda bahasa Indonesia = 'Sewa Mobil Manado'", () => {
+    const { title1, title2 } = dictionaries.id.hero;
+    expect(`${title1} ${title2}`).toBe("Sewa Mobil Manado");
   });
 });

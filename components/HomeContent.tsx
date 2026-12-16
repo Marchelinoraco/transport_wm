@@ -26,6 +26,7 @@ import { fill } from "@/lib/i18n/format";
 import { barisChipHarga } from "@/lib/chipHarga";
 import { teksPromo } from "@/lib/diskon";
 import PromoDiskonChip from "./PromoDiskonChip";
+import { saringArmada, pilihanFilter, type FilterArmada } from "@/lib/armadaBeranda";
 
 const HERO_INTERVAL = 6000;
 
@@ -50,10 +51,15 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
   const chipHarga = barisChipHarga(cars, dict.paket, formatRupiah);
   const promo = teksPromo(dict.paket.promoChip, dict.booking.discountTier);
 
-  const featured = cars
-    .filter((c) => c.badge === "POPULER" || c.badge === "BARU")
-    .slice(0, 6);
-  const showcase = featured.length ? featured : cars.slice(0, 6);
+  // Semua armada di beranda (pengganti halaman /katalog): urut termurah + chip filter.
+  const [filterArmada, setFilterArmada] = useState<FilterArmada>("semua");
+  const armada = saringArmada(cars, filterArmada);
+  const labelFilter: Record<FilterArmada, string> = {
+    semua: dict.home.fleetFilterAll,
+    sopir: dict.home.fleetFilterDriver,
+    lepas_kunci: dict.home.fleetFilterSelfDrive,
+    rombongan: dict.home.fleetFilterGroup,
+  };
   const availableCount = cars.filter((c) => c.status === "tersedia").length;
 
   const services = [
@@ -154,7 +160,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
           {chipHarga.length > 0 && (
             <div className="mt-6 animate-fade-in-up" style={{ animationDelay: "300ms" }}>
               <Link
-                href="/katalog"
+                href="/#armada"
                 className="kilau kilau-loop relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-white px-5 py-2 text-sm font-black text-red-600 shadow-lg shadow-red-900/20 transition hover:-translate-y-0.5 md:rounded-full"
               >
                 <Tag className="h-4 w-4 shrink-0" />
@@ -185,7 +191,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
             style={{ animationDelay: "360ms" }}
           >
             <Link
-              href="/katalog"
+              href="/#armada"
               className="group inline-flex items-center gap-2 rounded-[2rem] bg-red-600 px-8 py-4 text-sm font-black uppercase tracking-widest text-white shadow-xl shadow-red-600/20 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-red-600/30 active:scale-95"
             >
               {dict.hero.ctaCatalog}
@@ -289,45 +295,61 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
         </div>
       </section>
 
-      {/* ═══ ARMADA UNGGULAN ═══ */}
-      <section className="bg-slate-50 py-24 dark:bg-slate-800/50">
+      {/* ═══ SEMUA ARMADA (pengganti halaman /katalog; target tautan /#armada) ═══ */}
+      <section
+        id="armada"
+        className="scroll-mt-[var(--tinggi-navbar)] bg-slate-50 py-24 dark:bg-slate-800/50"
+      >
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <ScrollReveal variant="left" className="flex flex-wrap items-end justify-between gap-6">
+          <ScrollReveal variant="left">
             <SectionHeader
               eyebrow={dict.home.fleetEyebrow}
               title={dict.home.fleetTitle1}
               titleAccent={dict.home.fleetTitle2}
               subtitle={dict.home.fleetSub}
             />
-            <Link
-              href="/katalog"
-              className="hidden items-center gap-1.5 text-xs font-black uppercase tracking-widest text-red-600 hover:underline sm:flex"
-            >
-              {dict.home.seeAll} <ArrowRight className="h-4 w-4" />
-            </Link>
           </ScrollReveal>
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {showcase.map((car, i) => (
-              <ScrollReveal key={car.id} delay={i * 60}>
+          {cars.length > 0 && (
+            <div
+              role="group"
+              aria-label={`${dict.home.fleetTitle1} ${dict.home.fleetTitle2}`}
+              className="mt-8 flex flex-wrap gap-2"
+            >
+              {pilihanFilter(cars).map(({ filter, jumlah }) => {
+                const aktif = filter === filterArmada;
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    aria-pressed={aktif}
+                    onClick={() => setFilterArmada(filter)}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-black uppercase tracking-widest transition active:scale-95 ${
+                      aktif
+                        ? "bg-red-600 text-white shadow-lg shadow-red-600/20"
+                        : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-red-600 hover:ring-red-300 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700"
+                    }`}
+                  >
+                    {labelFilter[filter]}
+                    <span className={aktif ? "text-white/70" : "text-slate-400"}>{jumlah}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {armada.map((car, i) => (
+              <ScrollReveal key={car.id} delay={Math.min(i, 5) * 60}>
                 <CarCard car={car} />
               </ScrollReveal>
             ))}
           </div>
-          {showcase.length === 0 && (
+          {cars.length === 0 && (
             <p className="py-16 text-center text-slate-400">
               {dict.home.emptyFleet}
             </p>
           )}
-
-          <div className="mt-10 text-center sm:hidden">
-            <Link
-              href="/katalog"
-              className="text-xs font-black uppercase tracking-widest text-red-600 hover:underline"
-            >
-              {dict.home.seeAllFleet} →
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -378,7 +400,7 @@ export default function HomeContent({ cars }: { cars: Car[] }) {
                     <MessageCircle className="h-5 w-5" /> {dict.home.ctaWa}
                   </a>
                   <Link
-                    href="/katalog"
+                    href="/#armada"
                     className="inline-flex items-center gap-2 rounded-[2rem] border-2 border-white/30 px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition hover:bg-white/10 active:scale-95"
                   >
                     {dict.home.ctaCatalog} <ArrowRight className="h-4 w-4" />
