@@ -73,6 +73,7 @@ export default function Footer() {
     { href: "/sewa-mobil-lepas-kunci-manado", label: dict.footer.svcKey },
     { href: "/rental-mobil-dengan-sopir-manado", label: dict.footer.svcDriver },
     { href: "/sewa-hiace-manado", label: dict.footer.svcHiace },
+    { href: "/sewa-elf-manado", label: dict.footer.svcElf },
     { href: "/sewa-alphard-manado", label: dict.footer.svcAlphard },
   ];
 

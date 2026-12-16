@@ -38,6 +38,14 @@ describe("artikel harga sewa mobil Manado", () => {
     expect(unit).toContain("[Toyota Agya](/mobil/toyota-agya)");
   });
 
+  it("memuat Elf (unit mitra, 20 kursi) dan menaut ke halaman sewa Elf", () => {
+    const elf = tabel.rows.find((r) => /^\[[^\]]*Elf[^\]]*\]\(\/mobil\/isuzu-elf-long\)$/.test(r[0]));
+    expect(elf).toBeDefined();
+    // Harga sesuai admin (keputusan user 15 Des 2026): Full day, Transfer, lepas kunci tidak ada, over time.
+    expect(elf!.slice(1)).toEqual(["Rp 1.500.000", "Rp 1.000.000", "—", "Rp 100.000"]);
+    expect(JSON.stringify(post.body)).toContain("(/sewa-elf-manado)");
+  });
+
   it("menaut ke halaman sewa Hiace dan panduan bandara", () => {
     const teks = JSON.stringify(post.body);
     expect(teks).toContain("(/sewa-hiace-manado)");

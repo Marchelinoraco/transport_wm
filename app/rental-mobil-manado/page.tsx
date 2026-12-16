@@ -63,7 +63,7 @@ export default async function Page() {
         },
         {
           heading: "Mobil untuk rombongan & tamu VIP",
-          body: "Untuk rombongan sampai 14 orang tersedia [sewa Hiace Manado](/sewa-hiace-manado), dan untuk rombongan lebih besar [Bus 30 Seat](/mobil/bus-3033-seater). Untuk tamu VIP, mobil pengantin, atau perjalanan dinas, pilih [sewa Alphard Manado](/sewa-alphard-manado).",
+          body: "Untuk rombongan sampai 14 orang tersedia [sewa Hiace Manado](/sewa-hiace-manado), untuk rombongan lebih besar [sewa Elf Manado](/sewa-elf-manado), dan untuk rombongan sampai 30 orang [Bus 30 Seat](/mobil/bus-3033-seater). Untuk tamu VIP, mobil pengantin, atau perjalanan dinas, pilih [sewa Alphard Manado](/sewa-alphard-manado).",
         },
         {
           heading: "Area layanan rental mobil",

@@ -63,7 +63,7 @@ export default async function Page() {
         },
         {
           heading: "Rombongan lebih dari 14 orang?",
-          body: "Untuk rombongan sampai 30 orang, pilih [Bus 30 Seat](/mobil/bus-3033-seater) atau gabungkan dua Hiace. Bandingkan dengan semua unit lain di [daftar harga sewa mobil Manado 2026](/blog/harga-sewa-mobil-manado-2026).",
+          body: "Untuk rombongan di atas 14 orang, pilih [sewa Elf Manado](/sewa-elf-manado) — cukup satu kendaraan dan satu sopir. Untuk rombongan sampai 30 orang, pilih [Bus 30 Seat](/mobil/bus-3033-seater) atau gabungkan dua Hiace. Bandingkan dengan semua unit lain di [daftar harga sewa mobil Manado 2026](/blog/harga-sewa-mobil-manado-2026).",
         },
       ]}
     />
