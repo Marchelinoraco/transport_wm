@@ -2,15 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Users, Fuel, Settings2, Calendar,
-  KeyRound, Check, GitCompareArrows,
-} from "lucide-react";
+import { ArrowRight, KeyRound, Check, GitCompareArrows } from "lucide-react";
 import { Car } from "@/lib/types";
 import { formatRupiah } from "@/lib/whatsapp";
 import { useLang } from "@/lib/i18n/LanguageProvider";
 import { useCompare } from "./CompareProvider";
 import { hargaPaket, hargaUtama } from "@/lib/paket";
+import { barisInfo, tampilkanStatus } from "@/lib/kartuArmada";
 
 const badgeColor: Record<string, string> = {
   POPULER: "bg-red-600 text-white",
@@ -29,14 +27,11 @@ export default function CarCard({
   const { has, toggle, full } = useCompare();
   const { dict } = useLang();
   const utama = hargaUtama(car);
-  const selected   = has(car.id);
-  const photoCount = car.images.length;
-
-  const statusLabel =
-    car.status === "tersedia" ? dict.car.available : dict.car.rented;
+  const selected = has(car.id);
+  const info = barisInfo(car, dict.car.seats);
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white shadow-sm transition-all duration-500 hover:shadow-2xl hover:shadow-red-900/10 dark:border-slate-800 dark:bg-slate-900">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-sm transition-all duration-500 hover:shadow-2xl hover:shadow-red-900/10 dark:border-slate-800 dark:bg-slate-900">
 
       {/* Tombol banding */}
       <button
@@ -76,7 +71,7 @@ export default function CarCard({
           )}
 
           {/* Badge kiri atas */}
-          <div className="absolute left-4 top-4 flex gap-1.5">
+          <div className="absolute left-3 top-3 flex gap-1.5">
             {car.badge && (
               <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ${badgeColor[car.badge]}`}>
                 {car.badge}
@@ -88,71 +83,50 @@ export default function CarCard({
               </span>
             )}
           </div>
+          {/* Status hanya bila unit tidak tersedia; kiri bawah (lencana WM ada di kanan bawah). */}
+          {tampilkanStatus(car) && (
+            <span className="absolute bottom-3 left-3 rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow-sm">
+              {dict.car.rented}
+            </span>
+          )}
         </div>
 
-        {/* ── Info ── */}
-        <div className="flex flex-1 flex-col p-5 md:p-6 xl:p-5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-lg font-black leading-tight tracking-tight text-slate-900 dark:text-white">
-              {car.name}
-            </h3>
-            <span
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest ${
-                car.status === "tersedia"
-                  ? "bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400"
-                  : "bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400"
-              }`}
-            >
-              {car.status === "tersedia" && (
-                <span className="relative inline-flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                </span>
-              )}
-              {statusLabel}
-            </span>
-          </div>
-          {(car.type || photoCount > 1) && (
-            <p className="mt-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400">
-              {[car.type, photoCount > 1 && `${photoCount} ${dict.car.photos}`].filter(Boolean).join(" · ")}
-            </p>
-          )}
+        {/* ── Info ── padat supaya foto dominan (±50% tinggi kartu di 4 kolom).
+            Nama tetap 2 baris & info 1 baris → nama, info, dan harga sejajar antarkartu sebaris. */}
+        <div className="flex flex-1 flex-col p-4">
+          <h3
+            title={car.name}
+            className="line-clamp-2 min-h-10 text-base font-black leading-5 tracking-tight text-slate-900 dark:text-white"
+          >
+            {car.name}
+          </h3>
+          <p className="mt-1 h-4 truncate text-[10px] font-black uppercase leading-4 tracking-widest text-slate-400">
+            {info}
+          </p>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-            {car.year != null && (
-              <span className="flex items-center gap-1.5"><Calendar  className="h-3.5 w-3.5 text-red-400" /> {car.year}</span>
-            )}
-            {car.seats != null && (
-              <span className="flex items-center gap-1.5"><Users     className="h-3.5 w-3.5 text-red-400" /> {car.seats} {dict.car.seats}</span>
-            )}
-            {car.transmission && (
-              <span className="flex items-center gap-1.5"><Settings2 className="h-3.5 w-3.5 text-red-400" /> {car.transmission}</span>
-            )}
-            {car.fuel && (
-              <span className="flex items-center gap-1.5"><Fuel      className="h-3.5 w-3.5 text-red-400" /> {car.fuel}</span>
-            )}
-          </div>
-
-          {/* ── Harga (pill merah) + tombol detail ── didorong ke dasar kartu (mt-auto) supaya sebaris rata. */}
-          <div className="mt-auto pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+          {/* ── Harga (pill merah) + tombol panah ── didorong ke dasar kartu */}
+          <div className="mt-auto pt-3">
+            <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
               {utama ? (
-                <span className="whitespace-nowrap rounded-xl bg-red-600 px-3 py-2 text-sm font-black text-white shadow-lg shadow-red-600/20 transition-transform duration-300 group-hover:scale-105">
+                <span className="whitespace-nowrap rounded-xl bg-red-600 px-3 py-1.5 text-sm font-black text-white shadow-lg shadow-red-600/20 transition-transform duration-300 group-hover:scale-105">
                   {formatRupiah(utama.harga)}
                   <span className="ml-0.5 text-[10px] font-bold opacity-80">{dict.paket.perDay}</span>
                 </span>
               ) : (
-                <span className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-2 text-sm font-black text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                <span className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-1.5 text-sm font-black text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                   {dict.paket.askPrice}
                 </span>
               )}
-
-              <span className="ml-auto whitespace-nowrap text-[11px] font-black uppercase tracking-wider text-slate-400 transition group-hover:text-red-600">
-                {dict.car.detail} →
+              <span
+                aria-hidden
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-500 transition group-hover:bg-red-600 group-hover:text-white dark:bg-slate-800 dark:text-slate-300"
+              >
+                <ArrowRight className="h-4 w-4" />
               </span>
+              <span className="sr-only">{dict.car.detail}</span>
             </div>
             {utama && (
-              <p className="mt-2 text-[11px] font-medium text-slate-400">
+              <p className="mt-1 truncate text-[11px] font-medium text-slate-400">
                 {utama.paket === "full_day" ? dict.paket.full_dayNote : `${dict.paket.self_drive} · ${dict.paket.self_driveNote}`}
               </p>
             )}
