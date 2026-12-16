@@ -18,7 +18,14 @@ const badgeColor: Record<string, string> = {
   PROMO:   "bg-amber-500 text-white",
 };
 
-export default function CarCard({ car }: { car: Car }) {
+export default function CarCard({
+  car,
+  sizes = "(max-width:768px) 100vw, 33vw",
+}: {
+  car: Car;
+  /** Atribut `sizes` foto; sesuaikan dengan jumlah kolom grid pemakainya. */
+  sizes?: string;
+}) {
   const { has, toggle, full } = useCompare();
   const { dict } = useLang();
   const utama = hargaUtama(car);
@@ -29,7 +36,7 @@ export default function CarCard({ car }: { car: Car }) {
     car.status === "tersedia" ? dict.car.available : dict.car.rented;
 
   return (
-    <div className="group relative overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white shadow-sm transition-all duration-500 hover:shadow-2xl hover:shadow-red-900/10 dark:border-slate-800 dark:bg-slate-900">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white shadow-sm transition-all duration-500 hover:shadow-2xl hover:shadow-red-900/10 dark:border-slate-800 dark:bg-slate-900">
 
       {/* Tombol banding */}
       <button
@@ -45,7 +52,7 @@ export default function CarCard({ car }: { car: Car }) {
         {selected ? <Check className="h-4 w-4" /> : <GitCompareArrows className="h-4 w-4" />}
       </button>
 
-      <Link href={`/mobil/${car.slug}`} className="block">
+      <Link href={`/mobil/${car.slug}`} className="flex flex-1 flex-col">
         {/* ── Gambar ── */}
         {/* Foto armada diseragamkan: studio putih 16:10, mobil di garis lantai yang sama,
             lencana Welcome Manado tertanam di pojok kanan bawah — jadi bagian bawah foto
@@ -57,7 +64,7 @@ export default function CarCard({ car }: { car: Car }) {
                 src={car.images[0]}
                 alt={car.year ? `${car.name} ${car.year}` : car.name}
                 fill
-                sizes="(max-width:768px) 100vw, 33vw"
+                sizes={sizes}
                 className="origin-bottom object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
               <span aria-hidden className="kilau kilau-hover absolute inset-0 overflow-hidden" />
@@ -84,7 +91,7 @@ export default function CarCard({ car }: { car: Car }) {
         </div>
 
         {/* ── Info ── */}
-        <div className="p-6">
+        <div className="flex flex-1 flex-col p-5 md:p-6 xl:p-5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-lg font-black leading-tight tracking-tight text-slate-900 dark:text-white">
               {car.name}
@@ -126,28 +133,30 @@ export default function CarCard({ car }: { car: Car }) {
             )}
           </div>
 
-          {/* ── Harga (pill merah) + tombol detail ── */}
-          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-            {utama ? (
-              <span className="rounded-xl bg-red-600 px-3.5 py-2 text-sm font-black text-white shadow-lg shadow-red-600/20 transition-transform duration-300 group-hover:scale-105">
-                {formatRupiah(utama.harga)}
-                <span className="ml-0.5 text-[10px] font-bold opacity-80">{dict.paket.perDay}</span>
-              </span>
-            ) : (
-              <span className="rounded-xl bg-slate-100 px-3.5 py-2 text-sm font-black text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                {dict.paket.askPrice}
-              </span>
-            )}
+          {/* ── Harga (pill merah) + tombol detail ── didorong ke dasar kartu (mt-auto) supaya sebaris rata. */}
+          <div className="mt-auto pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+              {utama ? (
+                <span className="whitespace-nowrap rounded-xl bg-red-600 px-3 py-2 text-sm font-black text-white shadow-lg shadow-red-600/20 transition-transform duration-300 group-hover:scale-105">
+                  {formatRupiah(utama.harga)}
+                  <span className="ml-0.5 text-[10px] font-bold opacity-80">{dict.paket.perDay}</span>
+                </span>
+              ) : (
+                <span className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-2 text-sm font-black text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {dict.paket.askPrice}
+                </span>
+              )}
 
-            <span className="text-[11px] font-black uppercase tracking-widest text-slate-400 transition group-hover:text-red-600">
-              {dict.car.detail} →
-            </span>
+              <span className="ml-auto whitespace-nowrap text-[11px] font-black uppercase tracking-wider text-slate-400 transition group-hover:text-red-600">
+                {dict.car.detail} →
+              </span>
+            </div>
+            {utama && (
+              <p className="mt-2 text-[11px] font-medium text-slate-400">
+                {utama.paket === "full_day" ? dict.paket.full_dayNote : `${dict.paket.self_drive} · ${dict.paket.self_driveNote}`}
+              </p>
+            )}
           </div>
-          {utama && (
-            <p className="mt-2 text-[11px] font-medium text-slate-400">
-              {utama.paket === "full_day" ? dict.paket.full_dayNote : `${dict.paket.self_drive} · ${dict.paket.self_driveNote}`}
-            </p>
-          )}
         </div>
       </Link>
     </div>
